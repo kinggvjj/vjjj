@@ -1,0 +1,130 @@
+-- EXECUTE NOTIFICATION
+print("KINGVJHUB Executed")
+
+-- Load Rayfield
+local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local player = Players.LocalPlayer
+
+-- Remotes
+local DuoEvent = ReplicatedStorage:WaitForChild("events"):WaitForChild("DuoPlrEvents")
+local SoloEvent = ReplicatedStorage:WaitForChild("events"):WaitForChild("SoloPlrEvents")
+local AdjustBody = ReplicatedStorage:WaitForChild("events"):WaitForChild("AdjustBody")
+
+-- Window
+local Window = Rayfield:CreateWindow({
+    Name = "KINGVJHUB",
+    LoadingTitle = "KINGVJHUB",
+    LoadingSubtitle = "By VJ",
+    ConfigurationSaving = {
+        Enabled = false
+    },
+    KeySystem = true,
+    KeySettings = {
+        Title = "KINGVJ KEY",
+        Subtitle = "Enter The Key",
+        Note = "Premium Access",
+        SaveKey = false,
+        GrabKeyFromSite = false,
+        Key = {"yueriii"}
+    }
+})
+
+-- Execute notification
+Rayfield:Notify({
+    Title = "KINGVJHUB",
+    Content = "Script Loaded Successfully",
+    Duration = 4
+})
+
+-- Tabs
+local MainTab = Window:CreateTab("Main", 4483362458)
+local ComingTab = Window:CreateTab("Coming Soon", 4483362458)
+
+-- Remove key tab after entry
+task.wait(1)
+if Window.KeySystemTab then
+    Window.KeySystemTab:Destroy()
+end
+
+-- Enjoy notification
+Rayfield:Notify({
+    Title = "Access Granted",
+    Content = "ENJOY !!",
+    Duration = 4
+})
+
+-- =========================
+-- DRAG TOGGLE
+-- =========================
+MainTab:CreateToggle({
+    Name = "Drag All Players",
+    CurrentValue = false,
+    Callback = function(Value)
+        if Value then
+            for _, plr in pairs(Players:GetPlayers()) do
+                DuoEvent:FireServer("Drag", plr.Name)
+            end
+        end
+    end
+})
+
+-- =========================
+-- GET TALL
+-- =========================
+MainTab:CreateButton({
+    Name = "Get Tall",
+    Callback = function()
+        AdjustBody:FireServer("Height", 15)
+        AdjustBody:FireServer("Width", 10)
+        AdjustBody:FireServer("Depth", 8)
+        AdjustBody:FireServer("Head", 10)
+        AdjustBody:FireServer("LeftArm", 10)
+        AdjustBody:FireServer("RightArm", 10)
+        AdjustBody:FireServer("LeftLeg", 10)
+        AdjustBody:FireServer("RightLeg", 10)
+        AdjustBody:FireServer("Torso", 15)
+    end
+})
+
+-- =========================
+-- RESET AVATAR
+-- =========================
+MainTab:CreateButton({
+    Name = "Reset Avatar",
+    Callback = function()
+        AdjustBody:FireServer("Height", 1)
+        AdjustBody:FireServer("Width", 1)
+        AdjustBody:FireServer("Depth", 1)
+        AdjustBody:FireServer("Head", 1)
+        AdjustBody:FireServer("LeftArm", 1)
+        AdjustBody:FireServer("RightArm", 1)
+        AdjustBody:FireServer("LeftLeg", 1)
+        AdjustBody:FireServer("RightLeg", 1)
+        AdjustBody:FireServer("Torso", 1)
+    end
+})
+
+-- =========================
+-- AUTO HEAL
+-- =========================
+local healing = false
+
+MainTab:CreateToggle({
+    Name = "Auto Heal",
+    CurrentValue = false,
+    Callback = function(Value)
+        healing = Value
+        
+        if healing then
+            task.spawn(function()
+                while healing do
+                    SoloEvent:FireServer("Health")
+                    task.wait(0.2)
+                end
+            end)
+        end
+    end
+})
